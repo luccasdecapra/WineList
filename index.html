@@ -213,11 +213,44 @@ const TRAITS=[
  {g:'acidez',opts:[['suave','Suave',function(w){return w.perfil[2][2]<=4;}],['equilibrada','equilibrada',function(w){return w.perfil[2][2]===4;}],['acido','acido',function(w){return w.perfil[2][2]>=5;}]]},
  {g:'boca',opts:[['macio','Macio',function(w){return w.perfil[3][2]<=3;}],['tanico','Tânico',function(w){return w.cat==='Rosso'&&w.perfil[3][2]>=5;}],['cremoso','Cremoso',function(w){return w.cat!=='Rosso'&&w.perfil[3][2]>=4;}]]},
  {g:'aroma',opts:[['delicado','Delicado',function(w){return w.perfil[4][2]<=3;}],['aromatico','aromatico',function(w){return w.perfil[4][2]===4;}],['frutado','frutado',function(w){return w.perfil[4][2]>=5;}]]},
- {g:'madeira',opts:[['legno','legno',function(w){return woodKw(w);}],['semlegno','semlegno',function(w){return !woodKw(w);}]]}];
+ {g:'madeira',opts:[['legno','legno',function(w){return woodKw(w);}],['semlegno','semlegno',function(w){return !woodKw(w);}]]}, {g:'preco',opts:[['p1','≤ €100',function(w){var p=priceNum(w);return p&&p<=100;}],['p2','€100–200',function(w){var p=priceNum(w);return p>100&&p<=200;}],['p3','€200–400',function(w){var p=priceNum(w);return p>200&&p<=400;}],['p4','> €400',function(w){var p=priceNum(w);return p>400;}]]}, {g:'harm',opts:['Carne vermelha','Peixe','Tartufo','Pizza','Massas','Doces'].map(   function(t){return [t,'tip:'+t,function(w){return w.tipos.indexOf(t)>=0;}]})}];
+
+function priceNum(w){var p=parseInt(String(w.pz||'').replace(/[^0-9]/g,''),10);return isNaN(p)?0:p;}
+let fSort=localStorage.getItem('sort')||'carta';
+const TRX={pt:{preco:'Preço',harm:'Harmonização',sort:'Ordenar',carta:'Carta',pasc:'Preço ↑',pdesc:'Preço ↓',tres:'3 opções para a mesa',t1:'Boa escolha',t2:'Subindo de nível',t3:'Premium',close:'Fechar'},
+it:{preco:'Prezzo',harm:'Abbinamento',sort:'Ordina',carta:'Carta',pasc:'Prezzo ↑',pdesc:'Prezzo ↓',tres:'3 opzioni per il tavolo',t1:'Buona scelta',t2:'Salendo di livello',t3:'Premium',close:'Chiudi'},
+en:{preco:'Price',harm:'Pairing',sort:'Sort',carta:'List order',pasc:'Price ↑',pdesc:'Price ↓',tres:'3 options for the table',t1:'Good choice',t2:'Stepping up',t3:'Premium',close:'Close'},
+de:{preco:'Preis',harm:'Speisebegleitung',sort:'Sortieren',carta:'Kartenfolge',pasc:'Preis ↑',pdesc:'Preis ↓',tres:'3 Optionen für den Tisch',t1:'Gute Wahl',t2:'Eine Stufe höher',t3:'Premium',close:'Schließen'},
+ar:{preco:'السعر',harm:'المرافقة',sort:'ترتيب',carta:'ترتيب القائمة',pasc:'السعر ↑',pdesc:'السعر ↓',tres:'3 خيارات للطاولة',t1:'اختيار جيد',t2:'مستوى أعلى',t3:'فاخر',close:'إغلاق'},
+zh:{preco:'价格',harm:'配餐',sort:'排序',carta:'酒单顺序',pasc:'价格 ↑',pdesc:'价格 ↓',tres:'为餐桌准备的3个选择',t1:'好选择',t2:'更上一层',t3:'高端',close:'关闭'},
+es:{preco:'Precio',harm:'Maridaje',sort:'Ordenar',carta:'Orden de carta',pasc:'Precio ↑',pdesc:'Precio ↓',tres:'3 opciones para la mesa',t1:'Buena elección',t2:'Subiendo de nivel',t3:'Premium',close:'Cerrar'},
+fr:{preco:'Prix',harm:'Accord',sort:'Trier',carta:'Ordre de la carte',pasc:'Prix ↑',pdesc:'Prix ↓',tres:'3 options pour la table',t1:'Bon choix',t2:'Un cran au-dessus',t3:'Premium',close:'Fermer'},
+el:{preco:'Τιμή',harm:'Συνδυασμός',sort:'Ταξινόμηση',carta:'Σειρά κάρτας',pasc:'Τιμή ↑',pdesc:'Τιμή ↓',tres:'3 επιλογές για το τραπέζι',t1:'Καλή επιλογή',t2:'Ένα επίπεδο πάνω',t3:'Premium',close:'Κλείσιμο'},
+ja:{preco:'価格',harm:'ペアリング',sort:'並び替え',carta:'リスト順',pasc:'価格 ↑',pdesc:'価格 ↓',tres:'テーブルのための3つの選択肢',t1:'良い選択',t2:'ワンランク上',t3:'プレミアム',close:'閉じる'},
+ru:{preco:'Цена',harm:'Сочетание',sort:'Сортировка',carta:'Порядок карты',pasc:'Цена ↑',pdesc:'Цена ↓',tres:'3 варианта для стола',t1:'Хороший выбор',t2:'Уровень выше',t3:'Премиум',close:'Закрыть'},
+tr:{preco:'Fiyat',harm:'Eşleşme',sort:'Sırala',carta:'Liste sırası',pasc:'Fiyat ↑',pdesc:'Fiyat ↓',tres:'Masa için 3 seçenek',t1:'İyi seçim',t2:'Bir üst seviye',t3:'Premium',close:'Kapat'}};
+function TX2(){return TRX[lang]||TRX.en;}
+function sortWines(list){if(fSort==='carta')return list;var dir=fSort==='pasc'?1:-1;
+ return list.slice().sort(function(a,b){var pa=priceNum(a)||1e9,pb=priceNum(b)||1e9;return (pa-pb)*dir;});}
+function currentWines(){return WINES.filter(match);}
+function tresOpcoes(){var list=currentWines().filter(function(w){return priceNum(w)>0;})
+  .sort(function(a,b){return priceNum(a)-priceNum(b);});
+ if(!list.length)return;
+ var picks=[list[0],list[Math.floor((list.length-1)/2)],list[Math.min(list.length-1,Math.floor(list.length*0.9))]];
+ var seen={},uniq=[];picks.forEach(function(w){if(!seen[w.nm+w.pr]){seen[w.nm+w.pr]=1;uniq.push(w);}});
+ var tiers=[TX2().t1,TX2().t2,TX2().t3];
+ var el=document.getElementById('sugmodal');
+ el.innerHTML='<div class="sugbox"><div class="sughead">'+TX2().tres+'</div>'
+  +uniq.map(function(w,i){return '<div class="wsug" style="margin-top:12px" onclick="document.getElementById(\'sugmodal\').hidden=true;openDetail('+WINES.indexOf(w)+')">'
+    +'<span class="wtag" style="background:var(--s-'+w.cat+')">'+catT(w.cat)+'</span>'
+    +'<div class="wtier">'+tiers[i]+'</div><div class="wsn">'+w.nm+'</div>'
+    +'<div class="wsp">'+w.pr+'</div><div class="wspz">'+(w.pz||'')+'</div></div>';}).join('')
+  +'<button class="sugclose" onclick="document.getElementById(\'sugmodal\').hidden=true">'+TX2().close+'</button></div>';
+ el.hidden=false;el.onclick=function(e){if(e.target===el)el.hidden=true;};}
 let fTraits=(function(){try{return JSON.parse(localStorage.getItem('traits')||'{}');}catch(e){return {};}})(),traitsOpen=false;
 function saveTraits(){try{localStorage.setItem('traits',JSON.stringify(fTraits));}catch(e){}}
 function traitCount(){var n=0;for(var g in fTraits)n+=fTraits[g].length;return n;}
-function traitLabel(key){return TL()[key]||poleT(key);}
+function traitLabel(key){if(key.indexOf('tip:')===0)return tipT(key.slice(4));if(key.indexOf('€')>=0)return key;return TL()[key]||poleT(key);}
 function buildTraits(){var el=document.getElementById('traits');if(!el)return;
  if(fMode!=='wine'){el.style.display='none';el.innerHTML='';return;}
  el.style.display='';
@@ -225,15 +258,23 @@ function buildTraits(){var el=document.getElementById('traits');if(!el)return;
  var h='<div class="thead"><button class="tbtn" id="tbtn"><span>'+TL().t+'</span>'+(n?'<span class="tbadge">'+n+'</span>':'<span>›</span>')+'</button>'
   +(n?'<button class="tclear" id="tclear">'+TL().clear+'</button>':'')+'</div>';
  if(traitsOpen){h+='<div class="tpanel">'+TRAITS.map(function(gr){
-   return '<div class="tgroup"><div class="tglbl">'+TL()[gr.g]+'</div><div class="tchips">'
+   return '<div class="tgroup"><div class="tglbl">'+(TL()[gr.g]||TX2()[gr.g])+'</div><div class="tchips">'
     +gr.opts.map(function(o){var on=(fTraits[gr.g]||[]).indexOf(o[0])>=0;
       return '<span class="tchip'+(on?' on':'')+'" data-g="'+gr.g+'" data-o="'+o[0]+'">'+traitLabel(o[1])+'</span>';}).join('')
-    +'</div></div>';}).join('')+'</div>';}
+    +'</div></div>';}).join('')
+   +'<div class="tgroup"><div class="tglbl">'+TX2().sort+'</div><div class="tchips">'
+   +[['carta',TX2().carta],['pasc',TX2().pasc],['pdesc',TX2().pdesc]].map(function(o){
+      return '<span class="tchip'+(fSort===o[0]?' on':'')+'" data-sort="'+o[0]+'">'+o[1]+'</span>';}).join('')
+   +'</div></div>'
+   +'<button class="tbtn" id="tresbtn" style="margin-top:12px;width:100%;justify-content:center"><span>'+TX2().tres+'</span></button>'
+   +'</div>';}
  el.innerHTML=h;
  document.getElementById('tbtn').onclick=function(){traitsOpen=!traitsOpen;buildTraits();};
  var cl=document.getElementById('tclear');
  if(cl)cl.onclick=function(){fTraits={};saveTraits();buildTraits();render();};
- el.querySelectorAll('.tchip').forEach(function(c){c.onclick=function(){
+ el.querySelectorAll('[data-sort]').forEach(function(c){c.onclick=function(){fSort=c.dataset.sort;try{localStorage.setItem('sort',fSort);}catch(e){}buildTraits();render();};});
+ var tb=document.getElementById('tresbtn');if(tb)tb.onclick=tresOpcoes;
+ el.querySelectorAll('.tchip[data-g]').forEach(function(c){c.onclick=function(){
   var g=c.dataset.g,o=c.dataset.o;fTraits[g]=fTraits[g]||[];
   var ix=fTraits[g].indexOf(o);if(ix>=0)fTraits[g].splice(ix,1);else fTraits[g].push(o);
   if(!fTraits[g].length)delete fTraits[g];
@@ -287,7 +328,7 @@ function renderDishes(){var list=DISHES.filter(dmatch);
 function render(){if(fMode==='uva')return renderUvas();
  if(fMode==='arom')return renderAromas();
  if(fMode==='dish')return renderDishes();
- let list=WINES.filter(match);grid.innerHTML='';
+ let list=sortWines(WINES.filter(match));grid.innerHTML='';
  if(!list.length&&traitCount()>0){
   var cand=WINES.filter(function(w){return (fCat==='Todos'||w.cat===fCat)&&(!fQ||fQ.split(' ').every(function(p){return hay(w).indexOf(p)>=0;}));});
   cand=cand.map(function(w){return {w:w,sc:traitScore(w)};}).filter(function(x){return x.sc>0;})

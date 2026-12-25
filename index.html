@@ -193,24 +193,24 @@ buildLangs();
 
 
 const TRAITL={
-pt:{t:'Características',clear:'Limpar',corpo:'Corpo',medio:'Médio',docura:'Doçura',acidez:'Acidez',equilibrada:'Equilibrada',acido:'Ácido',boca:'Boca',aroma:'Aroma',aromatico:'Aromático',frutado:'Frutado',madeira:'Madeira',legno:'Com legno',semlegno:'Sem legno'},
-it:{t:'Caratteristiche',clear:'Azzera',corpo:'Corpo',medio:'Medio',docura:'Dolcezza',acidez:'Acidità',equilibrada:'Equilibrata',acido:'Acido',boca:'Bocca',aroma:'Aroma',aromatico:'Aromatico',frutado:'Fruttato',madeira:'Legno',legno:'Con legno',semlegno:'Senza legno'},
-en:{t:'Characteristics',clear:'Clear',corpo:'Body',medio:'Medium',docura:'Sweetness',acidez:'Acidity',equilibrada:'Balanced',acido:'Acidic',boca:'Mouthfeel',aroma:'Aroma',aromatico:'Aromatic',frutado:'Fruity',madeira:'Oak',legno:'With oak',semlegno:'No oak'},
-de:{t:'Eigenschaften',clear:'Zurücksetzen',corpo:'Körper',medio:'Mittel',docura:'Süße',acidez:'Säure',equilibrada:'Ausgewogen',acido:'Säurebetont',boca:'Mundgefühl',aroma:'Aroma',aromatico:'Aromatisch',frutado:'Fruchtig',madeira:'Holz',legno:'Mit Holz',semlegno:'Ohne Holz'},
-ar:{t:'الخصائص',clear:'مسح',corpo:'القوام',medio:'متوسط',docura:'الحلاوة',acidez:'الحموضة',equilibrada:'متوازنة',acido:'حامضي',boca:'الإحساس في الفم',aroma:'الرائحة',aromatico:'عطري',frutado:'فاكهي',madeira:'الخشب',legno:'مع خشب',semlegno:'بدون خشب'},
-zh:{t:'特征',clear:'清除',corpo:'酒体',medio:'中等',docura:'甜度',acidez:'酸度',equilibrada:'均衡',acido:'酸爽',boca:'口感',aroma:'香气',aromatico:'芳香',frutado:'果香',madeira:'橡木',legno:'有橡木味',semlegno:'无橡木味'},
-es:{t:'Características',clear:'Limpiar',corpo:'Cuerpo',medio:'Medio',docura:'Dulzor',acidez:'Acidez',equilibrada:'Equilibrada',acido:'Ácido',boca:'Boca',aroma:'Aroma',aromatico:'Aromático',frutado:'Frutal',madeira:'Madera',legno:'Con madera',semlegno:'Sin madera'},
-fr:{t:'Caractéristiques',clear:'Effacer',corpo:'Corps',medio:'Moyen',docura:'Douceur',acidez:'Acidité',equilibrada:'Équilibrée',acido:'Acide',boca:'Bouche',aroma:'Arôme',aromatico:'Aromatique',frutado:'Fruité',madeira:'Bois',legno:'Boisé',semlegno:'Non boisé'},
-el:{t:'Χαρακτηριστικά',clear:'Καθαρισμός',corpo:'Σώμα',medio:'Μέτριο',docura:'Γλυκύτητα',acidez:'Οξύτητα',equilibrada:'Ισορροπημένη',acido:'Όξινο',boca:'Στόμα',aroma:'Άρωμα',aromatico:'Αρωματικό',frutado:'Φρουτώδες',madeira:'Ξύλο',legno:'Με ξύλο',semlegno:'Χωρίς ξύλο'},
-ja:{t:'特徴',clear:'クリア',corpo:'ボディ',medio:'ミディアム',docura:'甘味',acidez:'酸味',equilibrada:'バランス',acido:'酸味強め',boca:'口当たり',aroma:'香り',aromatico:'アロマティック',frutado:'フルーティー',madeira:'樽',legno:'樽香あり',semlegno:'樽香なし'},
-ru:{t:'Характеристики',clear:'Сбросить',corpo:'Тело',medio:'Среднее',docura:'Сладость',acidez:'Кислотность',equilibrada:'Сбалансированная',acido:'Кислотное',boca:'Вкус во рту',aroma:'Аромат',aromatico:'Ароматное',frutado:'Фруктовое',madeira:'Дерево',legno:'С деревом',semlegno:'Без дерева'},
-tr:{t:'Özellikler',clear:'Temizle',corpo:'Gövde',medio:'Orta',docura:'Tatlılık',acidez:'Asidite',equilibrada:'Dengeli',acido:'Asidik',boca:'Ağız hissi',aroma:'Aroma',aromatico:'Aromatik',frutado:'Meyvemsi',madeira:'Meşe',legno:'Meşeli',semlegno:'Meşesiz'}};
+pt:{t:'Características',near:'Nenhum vinho cumpre tudo. Os mais próximos:',clear:'Limpar',corpo:'Corpo',medio:'Médio',docura:'Doçura',acidez:'Acidez',equilibrada:'Equilibrada',acido:'Ácido',boca:'Boca',aroma:'Aroma',aromatico:'Aromático',frutado:'Frutado',madeira:'Madeira',legno:'Com legno',semlegno:'Sem legno'},
+it:{t:'Caratteristiche',near:'Nessun vino soddisfa tutto. I più vicini:',clear:'Azzera',corpo:'Corpo',medio:'Medio',docura:'Dolcezza',acidez:'Acidità',equilibrada:'Equilibrata',acido:'Acido',boca:'Bocca',aroma:'Aroma',aromatico:'Aromatico',frutado:'Fruttato',madeira:'Legno',legno:'Con legno',semlegno:'Senza legno'},
+en:{t:'Characteristics',near:'No wine matches everything. The closest:',clear:'Clear',corpo:'Body',medio:'Medium',docura:'Sweetness',acidez:'Acidity',equilibrada:'Balanced',acido:'Acidic',boca:'Mouthfeel',aroma:'Aroma',aromatico:'Aromatic',frutado:'Fruity',madeira:'Oak',legno:'With oak',semlegno:'No oak'},
+de:{t:'Eigenschaften',near:'Kein Wein erfüllt alles. Die nächsten:',clear:'Zurücksetzen',corpo:'Körper',medio:'Mittel',docura:'Süße',acidez:'Säure',equilibrada:'Ausgewogen',acido:'Säurebetont',boca:'Mundgefühl',aroma:'Aroma',aromatico:'Aromatisch',frutado:'Fruchtig',madeira:'Holz',legno:'Mit Holz',semlegno:'Ohne Holz'},
+ar:{t:'الخصائص',near:'لا يوجد نبيذ يطابق كل شيء. الأقرب:',clear:'مسح',corpo:'القوام',medio:'متوسط',docura:'الحلاوة',acidez:'الحموضة',equilibrada:'متوازنة',acido:'حامضي',boca:'الإحساس في الفم',aroma:'الرائحة',aromatico:'عطري',frutado:'فاكهي',madeira:'الخشب',legno:'مع خشب',semlegno:'بدون خشب'},
+zh:{t:'特征',near:'没有葡萄酒完全符合。最接近的：',clear:'清除',corpo:'酒体',medio:'中等',docura:'甜度',acidez:'酸度',equilibrada:'均衡',acido:'酸爽',boca:'口感',aroma:'香气',aromatico:'芳香',frutado:'果香',madeira:'橡木',legno:'有橡木味',semlegno:'无橡木味'},
+es:{t:'Características',near:'Ningún vino cumple todo. Los más cercanos:',clear:'Limpiar',corpo:'Cuerpo',medio:'Medio',docura:'Dulzor',acidez:'Acidez',equilibrada:'Equilibrada',acido:'Ácido',boca:'Boca',aroma:'Aroma',aromatico:'Aromático',frutado:'Frutal',madeira:'Madera',legno:'Con madera',semlegno:'Sin madera'},
+fr:{t:'Caractéristiques',near:'Aucun vin ne remplit tout. Les plus proches :',clear:'Effacer',corpo:'Corps',medio:'Moyen',docura:'Douceur',acidez:'Acidité',equilibrada:'Équilibrée',acido:'Acide',boca:'Bouche',aroma:'Arôme',aromatico:'Aromatique',frutado:'Fruité',madeira:'Bois',legno:'Boisé',semlegno:'Non boisé'},
+el:{t:'Χαρακτηριστικά',near:'Κανένα κρασί δεν τα πληροί όλα. Τα πλησιέστερα:',clear:'Καθαρισμός',corpo:'Σώμα',medio:'Μέτριο',docura:'Γλυκύτητα',acidez:'Οξύτητα',equilibrada:'Ισορροπημένη',acido:'Όξινο',boca:'Στόμα',aroma:'Άρωμα',aromatico:'Αρωματικό',frutado:'Φρουτώδες',madeira:'Ξύλο',legno:'Με ξύλο',semlegno:'Χωρίς ξύλο'},
+ja:{t:'特徴',near:'すべてを満たすワインはありません。最も近いもの：',clear:'クリア',corpo:'ボディ',medio:'ミディアム',docura:'甘味',acidez:'酸味',equilibrada:'バランス',acido:'酸味強め',boca:'口当たり',aroma:'香り',aromatico:'アロマティック',frutado:'フルーティー',madeira:'樽',legno:'樽香あり',semlegno:'樽香なし'},
+ru:{t:'Характеристики',near:'Ни одно вино не подходит по всем пунктам. Ближайшие:',clear:'Сбросить',corpo:'Тело',medio:'Среднее',docura:'Сладость',acidez:'Кислотность',equilibrada:'Сбалансированная',acido:'Кислотное',boca:'Вкус во рту',aroma:'Аромат',aromatico:'Ароматное',frutado:'Фруктовое',madeira:'Дерево',legno:'С деревом',semlegno:'Без дерева'},
+tr:{t:'Özellikler',near:'Hiçbir şarap hepsini karşılamıyor. En yakınlar:',clear:'Temizle',corpo:'Gövde',medio:'Orta',docura:'Tatlılık',acidez:'Asidite',equilibrada:'Dengeli',acido:'Asidik',boca:'Ağız hissi',aroma:'Aroma',aromatico:'Aromatik',frutado:'Meyvemsi',madeira:'Meşe',legno:'Meşeli',semlegno:'Meşesiz'}};
 function TL(){return TRAITL[lang]||TRAITL.en;}
 function woodKw(w){var a=(w.arom.pt||'').toLowerCase();return ['cedro','baunilha','tosta','tabaco','carvalho','madeira'].some(function(k){return a.indexOf(k)>=0;});}
 const TRAITS=[
  {g:'corpo',opts:[['leve','Leve',function(w){return w.perfil[0][2]<=2;}],['medio','medio',function(w){var v=w.perfil[0][2];return v>=3&&v<=4;}],['encorpado','Encorpado',function(w){return w.perfil[0][2]>=5;}]]},
  {g:'docura',opts:[['seco','Seco',function(w){return w.perfil[1][2]<=2;}],['doce','Doce',function(w){return w.perfil[1][2]>=5;}]]},
- {g:'acidez',opts:[['suave','Suave',function(w){return w.perfil[2][2]<=3;}],['equilibrada','equilibrada',function(w){return w.perfil[2][2]===4;}],['acido','acido',function(w){return w.perfil[2][2]>=5;}]]},
+ {g:'acidez',opts:[['suave','Suave',function(w){return w.perfil[2][2]<=4;}],['equilibrada','equilibrada',function(w){return w.perfil[2][2]===4;}],['acido','acido',function(w){return w.perfil[2][2]>=5;}]]},
  {g:'boca',opts:[['macio','Macio',function(w){return w.perfil[3][2]<=3;}],['tanico','Tânico',function(w){return w.cat==='Rosso'&&w.perfil[3][2]>=5;}],['cremoso','Cremoso',function(w){return w.cat!=='Rosso'&&w.perfil[3][2]>=4;}]]},
  {g:'aroma',opts:[['delicado','Delicado',function(w){return w.perfil[4][2]<=3;}],['aromatico','aromatico',function(w){return w.perfil[4][2]===4;}],['frutado','frutado',function(w){return w.perfil[4][2]>=5;}]]},
  {g:'madeira',opts:[['legno','legno',function(w){return woodKw(w);}],['semlegno','semlegno',function(w){return !woodKw(w);}]]}];
@@ -242,6 +242,11 @@ function traitMatch(w){for(var gi=0;gi<TRAITS.length;gi++){var gr=TRAITS[gi],sel
   var ok=gr.opts.some(function(o){return sel.indexOf(o[0])>=0&&o[2](w);});
   if(!ok)return false;}
  return true;}
+function traitScore(w){var n=0;for(var gi=0;gi<TRAITS.length;gi++){var gr=TRAITS[gi],sel=fTraits[gr.g];
+  if(!sel||!sel.length)continue;
+  if(gr.opts.some(function(o){return sel.indexOf(o[0])>=0&&o[2](w);}))n++;}
+ return n;}
+function traitGroups(){var n=0;for(var g in fTraits)if(fTraits[g].length)n++;return n;}
 const chipsEl=document.getElementById('chips');
 const modesEl=document.getElementById('modes');
 function buildModes(){modesEl.innerHTML='';[['wine',ML().v],['dish',ML().d],['arom',ML().a],['uva',U2().m]].forEach(function(m){
@@ -273,8 +278,16 @@ function renderDishes(){var list=DISHES.filter(dmatch);
 function render(){if(fMode==='uva')return renderUvas();
  if(fMode==='arom')return renderAromas();
  if(fMode==='dish')return renderDishes();
- const list=WINES.filter(match);countEl.textContent=list.length+' '+(list.length===1?L().lab1:L().lab);grid.innerHTML='';
- if(!list.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">'+L().empty+'</div>';return;}
+ let list=WINES.filter(match);grid.innerHTML='';
+ if(!list.length&&traitCount()>0){
+  var cand=WINES.filter(function(w){return (fCat==='Todos'||w.cat===fCat)&&(!fQ||fQ.split(' ').every(function(p){return hay(w).indexOf(p)>=0;}));});
+  cand=cand.map(function(w){return {w:w,sc:traitScore(w)};}).filter(function(x){return x.sc>0;})
+   .sort(function(a,b){return b.sc-a.sc;}).slice(0,8);
+  if(cand.length){countEl.textContent='0 '+L().lab;
+   grid.innerHTML='<div class="empty" style="grid-column:1/-1;padding:18px 20px 4px">'+TL().near+'</div>';
+   list=cand.map(function(x){return x.w;});}}
+ if(!list.length){countEl.textContent='0 '+L().lab;grid.innerHTML='<div class="empty" style="grid-column:1/-1">'+L().empty+'</div>';return;}
+ countEl.textContent=(grid.innerHTML?'0':list.length)+' '+(list.length===1&&!grid.innerHTML?L().lab1:L().lab);
  list.forEach(w=>{const i=WINES.indexOf(w);const el=document.createElement('div');el.className='card';
   el.style.setProperty('--g',w.col);el.style.setProperty('--accent','var(--c-'+w.cat+')');el.style.setProperty('--ink','var(--i-'+w.cat+')');el.style.setProperty('--solid','var(--s-'+w.cat+')');
   el.innerHTML=`<div class="ph"><span class="tag" style="background:var(--s-${w.cat})">${catT(w.cat)}</span><img loading="lazy" src="${w.img}" onerror="this.style.opacity=0"></div><div class="info"><div class="nm">${w.nm}</div><div class="pr">${w.pr}</div><div class="pz">${w.pz||''}</div></div>`;

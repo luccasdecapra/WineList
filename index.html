@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Guia de Vinhos">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon-32.png">
 <title>Guia de Vinhos · Terrazza Duomo 21</title>
@@ -214,7 +214,8 @@ const TRAITS=[
  {g:'boca',opts:[['macio','Macio',function(w){return w.perfil[3][2]<=3;}],['tanico','Tânico',function(w){return w.cat==='Rosso'&&w.perfil[3][2]>=5;}],['cremoso','Cremoso',function(w){return w.cat!=='Rosso'&&w.perfil[3][2]>=4;}]]},
  {g:'aroma',opts:[['delicado','Delicado',function(w){return w.perfil[4][2]<=3;}],['aromatico','aromatico',function(w){return w.perfil[4][2]===4;}],['frutado','frutado',function(w){return w.perfil[4][2]>=5;}]]},
  {g:'madeira',opts:[['legno','legno',function(w){return woodKw(w);}],['semlegno','semlegno',function(w){return !woodKw(w);}]]}];
-let fTraits={},traitsOpen=false;
+let fTraits=(function(){try{return JSON.parse(localStorage.getItem('traits')||'{}');}catch(e){return {};}})(),traitsOpen=false;
+function saveTraits(){try{localStorage.setItem('traits',JSON.stringify(fTraits));}catch(e){}}
 function traitCount(){var n=0;for(var g in fTraits)n+=fTraits[g].length;return n;}
 function traitLabel(key){return TL()[key]||poleT(key);}
 function buildTraits(){var el=document.getElementById('traits');if(!el)return;
@@ -231,12 +232,12 @@ function buildTraits(){var el=document.getElementById('traits');if(!el)return;
  el.innerHTML=h;
  document.getElementById('tbtn').onclick=function(){traitsOpen=!traitsOpen;buildTraits();};
  var cl=document.getElementById('tclear');
- if(cl)cl.onclick=function(){fTraits={};buildTraits();render();};
+ if(cl)cl.onclick=function(){fTraits={};saveTraits();buildTraits();render();};
  el.querySelectorAll('.tchip').forEach(function(c){c.onclick=function(){
   var g=c.dataset.g,o=c.dataset.o;fTraits[g]=fTraits[g]||[];
   var ix=fTraits[g].indexOf(o);if(ix>=0)fTraits[g].splice(ix,1);else fTraits[g].push(o);
   if(!fTraits[g].length)delete fTraits[g];
-  buildTraits();render();};});}
+  saveTraits();buildTraits();render();};});}
 function traitMatch(w){for(var gi=0;gi<TRAITS.length;gi++){var gr=TRAITS[gi],sel=fTraits[gr.g];
   if(!sel||!sel.length)continue;
   var ok=gr.opts.some(function(o){return sel.indexOf(o[0])>=0&&o[2](w);});
@@ -247,11 +248,19 @@ function traitScore(w){var n=0;for(var gi=0;gi<TRAITS.length;gi++){var gr=TRAITS
   if(gr.opts.some(function(o){return sel.indexOf(o[0])>=0&&o[2](w);}))n++;}
  return n;}
 function traitGroups(){var n=0;for(var g in fTraits)if(fTraits[g].length)n++;return n;}
+
+const SEARCHD={pt:'Buscar prato…',it:'Cerca un piatto…',en:'Search dish…',de:'Gericht suchen…',ar:'ابحث عن طبق…',zh:'搜索菜品…',es:'Buscar plato…',fr:'Rechercher un plat…',el:'Αναζήτηση πιάτου…',ja:'料理を検索…',ru:'Поиск блюда…',tr:'Yemek ara…'};
+const SEARCHU={pt:'Buscar uva…',it:'Cerca un vitigno…',en:'Search grape…',de:'Rebsorte suchen…',ar:'ابحث عن عنب…',zh:'搜索葡萄品种…',es:'Buscar uva…',fr:'Rechercher un cépage…',el:'Αναζήτηση ποικιλίας…',ja:'品種を検索…',ru:'Поиск сорта…',tr:'Üzüm ara…'};
+const SULF={pt:'Contém sulfitos.',it:'Contiene solfiti.',en:'Contains sulfites.',de:'Enthält Sulfite.',ar:'يحتوي على الكبريتيت.',zh:'含亚硫酸盐。',es:'Contiene sulfitos.',fr:'Contient des sulfites.',el:'Περιέχει θειώδη.',ja:'亜硫酸塩を含みます。',ru:'Содержит сульфиты.',tr:'Sülfit içerir.'};
+const ALGVAL={pt:'Confirmar sempre com a cozinha antes de responder ao cliente.',it:'Confermare sempre con la cucina prima di rispondere al cliente.',en:'Always confirm with the kitchen before answering the guest.',de:'Vor der Antwort an den Gast immer mit der Küche bestätigen.',ar:'تأكد دائماً من المطبخ قبل الرد على الضيف.',zh:'回答客人前务必先与厨房确认。',es:'Confirmar siempre con la cocina antes de responder al cliente.',fr:'Toujours confirmer avec la cuisine avant de répondre au client.',el:'Επιβεβαιώνετε πάντα με την κουζίνα πριν απαντήσετε στον πελάτη.',ja:'お客様に答える前に必ず厨房に確認してください。',ru:'Всегда уточняйте на кухне, прежде чем отвечать гостю.',tr:'Misafire cevap vermeden önce her zaman mutfakla teyit edin.'};
+function setPlaceholder(){document.getElementById('q').placeholder=
+ fMode==='wine'?L().search:(fMode==='uva'?(SEARCHU[lang]||SEARCHU.en):(SEARCHD[lang]||SEARCHD.en));}
+function wineSlug(w){return norm(w.pr+' '+w.nm).replace(/ /g,'-');}
 const chipsEl=document.getElementById('chips');
 const modesEl=document.getElementById('modes');
 function buildModes(){modesEl.innerHTML='';[['wine',ML().v],['dish',ML().d],['arom',ML().a],['uva',U2().m]].forEach(function(m){
  var b=document.createElement('div');b.className='mode'+(fMode===m[0]?' on':'');b.textContent=m[1];
- b.onclick=function(){if(fMode===m[0])return;fMode=m[0];fCat='Todos';buildModes();buildChips();buildTraits();render();};modesEl.appendChild(b);});}
+ b.onclick=function(){if(fMode===m[0])return;fMode=m[0];fCat='Todos';buildModes();buildChips();buildTraits();setPlaceholder();render();};modesEl.appendChild(b);});}
 function buildChips(){chipsEl.innerHTML='';
  var list = fMode==='wine' ? CATS : (fMode==='uva' ? ['Todos','b','r','i','x'] : ['Todos'].concat(DCATS));
  var UT={b:U2().wh,r:U2().rd,i:U2().it,x:U2().in};
@@ -259,7 +268,7 @@ function buildChips(){chipsEl.innerHTML='';
   b.textContent = c==='Todos'?L().all:(fMode==='wine'?catT(c):(fMode==='uva'?UT[c]:c));
   b.onclick=function(){fCat=c;buildChips();render();};chipsEl.appendChild(b);});}
 function applyStatic(){document.getElementById('t-title').textContent=L().title;document.getElementById('t-back').textContent=L().back;
- document.getElementById('q').placeholder=L().search;buildModes();buildChips();buildTraits();}
+ setPlaceholder();buildModes();buildChips();buildTraits();}
 
 const grid=document.getElementById('grid'),countEl=document.getElementById('count');
 document.getElementById('q').addEventListener('input',e=>{fQ=norm(e.target.value);render();});
@@ -524,7 +533,7 @@ function openArom(i,keep){curDish=i;curView={t:'arom',k:i};var p=DISHES[i],a=ARO
   +sec(AD.aroma,(a.aroma[lang]||a.aroma.en))
   +sec(AD.textura,(a.textura[lang]||a.textura.en))
   +sec(AD.apre,(a.apre[lang]||a.apre.en))
-  +(p.al?'<div class="sec"><div class="lbl">'+ML().alerg+'</div><div class="algchips">'+algList(p.al).map(function(n){return '<span class="algchip" onclick="openAlg('+i+',\''+n+'\')">'+n+'</span>';}).join('')+'</div><div class="alghint">'+((ALGL[lang]||ALGL.en).h)+'</div></div>':'')
+  +(p.al?'<div class="sec"><div class="lbl">'+ML().alerg+'</div><div class="algchips">'+algList(p.al).map(function(n){return '<span class="algchip" onclick="openAlg('+i+',\''+n+'\')">'+n+'</span>';}).join('')+'</div><div class="alghint">'+((ALGL[lang]||ALGL.en).h)+' '+(ALGVAL[lang]||ALGVAL.en)+'</div></div>':'')
   +sec(AD.nota,(a.nota[lang]||a.nota.en||a.nota.pt))
   +'<div class="sec"><div class="lbl">'+ML().wines+'</div>'
   + ws.map(function(w){return '<div class="wsug" onclick="openDetail('+WINES.indexOf(w)+')">'
@@ -580,8 +589,9 @@ function openDetail(i,keep){curIdx=i;curView={t:'wine',k:i};const w=WINES[i];det
   <div class="sec"><div class="lbl">${L().harm}</div><div class="tipos">${tipos(w.tipos)}</div></div>
   <div class="sugbtn" onclick="openSug()"><span class="sk">${(SUGL[lang]||SUGL.en).t}</span><span class="sar">›</span></div><div class="sec"><div class="serv"><div class="servbox"><div class="k">${L().dec}</div><div class="v">${decT(w.decant)}</div></div>
     <div class="servbox"><div class="k">${L().temp}</div><div class="v">${w.temp}</div></div></div><div class="decnote"><span class="declbl">${w.decant.startsWith("Sim")?DECLBL[lang].y:DECLBL[lang].n}</span>${TX(w.decwhy)}</div></div>
-  ${TX(w.scr)?`<div class="frase"${FB(w.scr)}>“${TX(w.scr)}”</div>`:''}`;
- if(!keep){detail.scrollTop=0;detail.classList.add('show');history.pushState({d:1},'');}}
+  ${TX(w.scr)?`<div class="frase"${FB(w.scr)}>“${TX(w.scr)}”</div>`:''}
+  <div class="alghint" style="text-align:center;margin-top:16px">${SULF[lang]||SULF.en}</div>`;
+ if(!keep){detail.scrollTop=0;detail.classList.add('show');history.pushState({d:1},'','#'+wineSlug(w));}else if(keep==='hash'){detail.classList.add('show');}}
 var curDish=0;
 function openDish(i,keep){curDish=i;curView={t:'dish',k:i};var p=DISHES[i];
  detail.style.setProperty('--accent','var(--c-Champagne)');detail.style.setProperty('--ink','var(--i-Champagne)');
@@ -590,7 +600,7 @@ function openDish(i,keep){curDish=i;curView={t:'dish',k:i};var p=DISHES[i];
  dwrap.innerHTML='<div style="text-align:center;margin-top:22px"><span class="dtag">'+p.cat+'</span></div>'
   +'<div class="dhead"><div><div class="dname">'+glosMark(p.nm)+'</div></div><div class="dprice">€'+p.pz+'</div></div>'
   +'<div class="sec"><p'+(p.ds[lang]?'':' dir="ltr" class="fbtxt"')+'>'+glosMark(p.ds[lang]||p.ds.en)+'</p></div>'
-  +(p.al?'<div class="sec"><div class="lbl">'+ML().alerg+'</div><div class="algchips">'+algList(p.al).map(function(n){return '<span class="algchip" onclick="openAlg('+i+',\''+n+'\')">'+n+'</span>';}).join('')+'</div><div class="alghint">'+((ALGL[lang]||ALGL.en).h)+'</div></div>':'')
+  +(p.al?'<div class="sec"><div class="lbl">'+ML().alerg+'</div><div class="algchips">'+algList(p.al).map(function(n){return '<span class="algchip" onclick="openAlg('+i+',\''+n+'\')">'+n+'</span>';}).join('')+'</div><div class="alghint">'+((ALGL[lang]||ALGL.en).h)+' '+(ALGVAL[lang]||ALGVAL.en)+'</div></div>':'')
   +'<div class="sec"><div class="lbl">'+ML().wines+'</div>'
   + ws.map(function(w){return '<div class="wsug" onclick="openDetail('+WINES.indexOf(w)+')">'
       +'<span class="wtag" style="background:var(--s-'+w.cat+')">'+catT(w.cat)+'</span>'
@@ -598,10 +608,11 @@ function openDish(i,keep){curDish=i;curView={t:'dish',k:i};var p=DISHES[i];
       +'<div class="wspz">'+(w.pz||'')+'</div></div>';}).join('')
   +'</div>';
  if(!keep){detail.scrollTop=0;detail.classList.add('show');history.pushState({d:1},'');}}
-function closeDetail(){detail.classList.remove('show');}
+function closeDetail(){detail.classList.remove('show');if(location.hash)history.replaceState(null,'',location.pathname+location.search);}
 document.getElementById('dback').onclick=()=>{if(history.state&&history.state.d)history.back();else closeDetail();};
 window.addEventListener('popstate',()=>{if(detail.classList.contains('show'))closeDetail();});
 document.addEventListener('keydown',e=>{var um=document.getElementById('uvamodal');if(e.key==='Escape'&&um&&!um.hidden){um.hidden=true;return;}var gm=document.getElementById('glosmodal');if(e.key==='Escape'&&gm&&!gm.hidden){gm.hidden=true;return;}var am=document.getElementById('algmodal');if(e.key==='Escape'&&am&&!am.hidden){am.hidden=true;return;}var sm=document.getElementById('sugmodal');if(e.key==='Escape'&&sm&&!sm.hidden){sm.hidden=true;return;}if(e.key==='Escape'&&detail.classList.contains('show'))history.back();});
 document.documentElement.lang=lang;document.documentElement.dir=RTL.indexOf(lang)>=0?'rtl':'ltr';applyStatic();render();
+(function(){var h=decodeURIComponent((location.hash||'').slice(1));if(!h)return;var ix=WINES.findIndex(function(w){return wineSlug(w)===h;});if(ix>=0)openDetail(ix,'hash');})();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script></body></html>

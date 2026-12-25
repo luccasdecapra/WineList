@@ -284,6 +284,16 @@ function traitMatch(w){for(var gi=0;gi<TRAITS.length;gi++){var gr=TRAITS[gi],sel
   var ok=gr.opts.some(function(o){return sel.indexOf(o[0])>=0&&o[2](w);});
   if(!ok)return false;}
  return true;}
+const TRAITR={leve:[0,1,2],medio:[0,3,4],encorpado:[0,5,6],seco:[1,1,2],doce:[1,5,6],
+suave:[2,1,4],equilibrada:[2,4,4],acido:[2,5,6],macio:[3,1,3],tanico:[3,5,6],cremoso:[3,4,6],
+delicado:[4,1,3],aromatico:[4,4,4],frutado:[4,5,6]};
+function traitDist(w){var d=0;for(var g in fTraits){var best=9;
+ fTraits[g].forEach(function(o){var r=TRAITR[o];
+  if(r){var v=w.perfil[r[0]][2];best=Math.min(best,v<r[1]?r[1]-v:(v>r[2]?v-r[2]:0));}
+  else best=Math.min(best,traitOkGroup(w,g,[o])?0:1);});
+ d+=best;}return d;}
+function traitOkGroup(w,g,sel){var gr=TRAITS.filter(function(x){return x.g===g;})[0];
+ return gr&&gr.opts.some(function(o){return sel.indexOf(o[0])>=0&&o[2](w);});}
 function traitScore(w){var n=0;for(var gi=0;gi<TRAITS.length;gi++){var gr=TRAITS[gi],sel=fTraits[gr.g];
   if(!sel||!sel.length)continue;
   if(gr.opts.some(function(o){return sel.indexOf(o[0])>=0&&o[2](w);}))n++;}
@@ -331,8 +341,8 @@ function render(){if(fMode==='uva')return renderUvas();
  let list=sortWines(WINES.filter(match));grid.innerHTML='';
  if(!list.length&&traitCount()>0){
   var cand=WINES.filter(function(w){return (fCat==='Todos'||w.cat===fCat)&&(!fQ||fQ.split(' ').every(function(p){return hay(w).indexOf(p)>=0;}));});
-  cand=cand.map(function(w){return {w:w,sc:traitScore(w)};}).filter(function(x){return x.sc>0;})
-   .sort(function(a,b){return b.sc-a.sc;}).slice(0,8);
+  cand=cand.map(function(w){return {w:w,sc:traitScore(w),d:traitDist(w)};})
+   .sort(function(a,b){return b.sc-a.sc||a.d-b.d;}).slice(0,8);
   if(cand.length){countEl.textContent='0 '+L().lab;
    grid.innerHTML='<div class="empty" style="grid-column:1/-1;padding:18px 20px 4px">'+TL().near+'</div>';
    list=cand.map(function(x){return x.w;});}}
